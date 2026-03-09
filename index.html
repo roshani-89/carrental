@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>8-Lines Group — Corporate Mobility Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --ink:#05050a;--ink2:#0c0c14;--ink3:#13131f;--ink4:#1c1c2e;
+  --line:rgba(255,255,255,.06);--line2:rgba(255,255,255,.03);
+  --muted:#3a3a55;--sub:#7070a0;--body:#b0b0d0;--head:#e8e8f5;--white:#f5f5ff;
+  --lime:#c6ff00;--limedim:rgba(198,255,0,.12);--limeglow:rgba(198,255,0,.25);
+  --red:#ff3d5a;--amber:#ffb020;--teal:#00d4aa;
+  --fd:'Bebas Neue',sans-serif;--fs:'Instrument Serif',serif;
+  --fm:'Geist Mono',monospace;--fb:'Outfit',sans-serif;
+}
+body{background:var(--ink);color:var(--body);font-family:var(--fb);overflow-x:hidden;cursor:none}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--ink)}::-webkit-scrollbar-thumb{background:var(--muted)}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9997;opacity:.022;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* CURSOR */
+#cur{position:fixed;width:6px;height:6px;background:var(--lime);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform .08s}
+#curt{position:fixed;width:40px;height:40px;border:1px solid rgba(198,255,0,.3);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:left .14s ease,top .14s ease,width .25s,height .25s,border-color .25s}
+#curt.big{width:64px;height:64px;border-color:rgba(198,255,0,.5)}
+/* PROGRESS */
+#prog{position:fixed;top:0;left:0;height:1px;background:var(--lime);z-index:9999;box-shadow:0 0 8px var(--lime);transition:width .1s linear}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;border-bottom:1px solid var(--line);background:rgba(5,5,10,.88);backdrop-filter:blur(20px) saturate(180%)}
+.nav-logo{display:flex;align-items:baseline;gap:2px;font-family:var(--fd);font-size:22px;letter-spacing:3px;color:var(--white);text-decoration:none}
+.nav-logo sup{font-family:var(--fm);font-size:9px;letter-spacing:2px;color:var(--lime);vertical-align:super;margin-left:6px;border:1px solid rgba(198,255,0,.3);padding:1px 5px;border-radius:2px}
+.nav-mid{display:flex;gap:40px;list-style:none;position:absolute;left:50%;transform:translateX(-50%)}
+.nav-mid a{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--sub);text-decoration:none;font-weight:500;transition:color .2s;font-family:var(--fm)}
+.nav-mid a:hover{color:var(--lime)}
+.nav-r{display:flex;align-items:center;gap:12px}
+.bn-g{font-family:var(--fm);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--sub);background:none;border:1px solid var(--line);padding:8px 18px;border-radius:2px;cursor:pointer;transition:all .2s}
+.bn-g:hover{color:var(--white);border-color:rgba(255,255,255,.2)}
+.bn-p{font-family:var(--fm);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink);background:var(--lime);border:none;padding:9px 20px;border-radius:2px;cursor:pointer;transition:all .2s}
+.bn-p:hover{background:#fff;box-shadow:0 0 20px var(--limeglow)}
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:64px;position:relative;overflow:hidden}
+.hero-art{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero-art::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 40%,transparent 100%);animation:gf 6s ease infinite alternate}
+@keyframes gf{from{opacity:.4}to{opacity:1}}
+.hero-art::after{content:'';position:absolute;bottom:-200px;left:50%;transform:translateX(-50%);width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(198,255,0,.035) 0%,transparent 65%);animation:br 8s ease infinite}
+@keyframes br{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.15)}}
+.hp{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:80px 64px;min-height:calc(100vh - 64px)}
+.hp-r{border-left:1px solid var(--line)}
+.vlbl{font-family:var(--fm);font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);writing-mode:vertical-rl;position:absolute;left:20px;top:50%;transform:translateY(-50%) rotate(180deg)}
+.hp-r .vlbl{left:auto;right:20px;transform:translateY(-50%)}
+.h-eye{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.h-eye-line{width:32px;height:1px;background:var(--lime)}
+.h-eye-txt{font-family:var(--fm);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--lime)}
+.h1{font-family:var(--fd);font-size:clamp(72px,8vw,120px);line-height:.92;letter-spacing:2px;color:var(--white);margin-bottom:12px}
+.h1 em{font-style:normal;color:var(--lime)}
+.h1-serif{font-family:var(--fs);font-style:italic;font-size:clamp(28px,3vw,48px);color:var(--sub);line-height:1.2;margin-bottom:32px;font-weight:400}
+.h-body{font-size:15px;line-height:1.8;color:var(--sub);max-width:420px;margin-bottom:40px;font-weight:300}
+.h-cta{display:flex;align-items:center;gap:20px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--fm);font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:14px 28px;border-radius:2px;cursor:pointer;border:none;text-decoration:none;transition:all .25s}
+.btn-lime{background:var(--lime);color:var(--ink)}
+.btn-lime:hover{background:#fff;box-shadow:0 12px 40px rgba(198,255,0,.3);transform:translateY(-2px)}
+.btn-ol{background:transparent;color:var(--body);border:1px solid var(--line)}
+.btn-ol:hover{border-color:rgba(255,255,255,.3);color:var(--white)}
+.btn-arr{transition:transform .2s}.btn:hover .btn-arr{transform:translateX(4px)}
+/* Mini stats */
+.mini-stats{margin-top:44px;border:1px solid var(--line);display:flex}
+.ms{flex:1;padding:16px 20px;border-right:1px solid var(--line);text-align:center}
+.ms:last-child{border-right:none}
+.ms-n{font-family:var(--fd);font-size:30px;color:var(--lime);letter-spacing:1px}
+.ms-l{font-family:var(--fm);font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:2px}
+/* ROI Card */
+.roi-card{background:var(--ink3);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:24px;position:relative}
+.roi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--lime),transparent)}
+.rc-hd{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.rc-t{font-family:var(--fm);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--sub)}
+.rc-live{display:flex;align-items:center;gap:6px;font-family:var(--fm);font-size:9px;letter-spacing:1px;color:var(--lime)}
+.blink{width:5px;height:5px;background:var(--lime);border-radius:50%;animation:bl 2s infinite}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.3}}
+.rc-b{padding:18px 20px}
+.rc-av{font-family:var(--fd);font-size:44px;letter-spacing:1px;color:var(--white);line-height:1;margin-bottom:4px}
+.rc-al{font-family:var(--fm);font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:14px}
+.roi-sl{-webkit-appearance:none;width:100%;height:2px;border-radius:1px;background:var(--muted);outline:none;cursor:pointer;margin-bottom:6px}
+.roi-sl::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--lime);border-radius:50%;box-shadow:0 0 0 3px rgba(198,255,0,.2);cursor:pointer}
+.sl-rng{display:flex;justify-content:space-between;font-family:var(--fm);font-size:9px;color:var(--muted);margin-bottom:18px}
+.roi-rows{border-top:1px solid var(--line)}
+.rr{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line2)}
+.rr:last-child{border-bottom:none}
+.rr-k{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:8px}
+.rr-k::before{content:'';width:12px;height:1px;background:var(--muted)}
+.rr-v{font-family:var(--fm);font-size:13px;font-weight:500}
+.pos{color:var(--lime)}.neg{color:var(--red)}
+.roi-net{background:linear-gradient(135deg,rgba(198,255,0,.07),rgba(198,255,0,.02));border:1px solid rgba(198,255,0,.15);border-radius:2px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.rn-k{font-family:var(--fm);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--body)}
+.rn-v{font-family:var(--fd);font-size:34px;color:var(--lime);letter-spacing:1px}
+/* MARQUEE */
+.mq-wrap{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink2);overflow:hidden;padding:14px 0}
+.mq-tr{display:flex;width:max-content;animation:mq 30s linear infinite;gap:0}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq-i{display:inline-flex;align-items:center;gap:10px;padding:0 40px;font-family:var(--fm);font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.mq-i span{color:var(--lime);font-weight:500}
+.mq-sep{color:var(--ink4);font-size:18px}
+/* SECTIONS */
+.s{padding:120px 80px}.s-sm{padding:80px 80px}
+.stag{display:inline-flex;align-items:center;gap:12px;font-family:var(--fm);font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--lime);margin-bottom:20px}
+.stag-l{display:block;width:28px;height:1px;background:var(--lime)}
+.sh2{font-family:var(--fd);font-size:clamp(48px,6vw,88px);color:var(--white);line-height:.92;letter-spacing:2px;margin-bottom:20px}
+.sh2 em{font-style:normal;color:var(--lime)}
+.sh2 i{font-family:var(--fs);font-style:italic;color:var(--sub);letter-spacing:0}
+.slead{font-size:16px;color:var(--sub);line-height:1.85;max-width:540px;font-weight:300}
+/* FLEET */
+.fleet-s{background:var(--ink2)}
+.fleet-hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px}
+.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+.fc{background:var(--ink3);position:relative;overflow:hidden;cursor:pointer;transition:background .3s}
+.fc:hover{background:var(--ink4)}
+.fc-img{height:200px;position:relative;overflow:hidden;background:var(--ink4)}
+.fc-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;filter:saturate(.7) brightness(.8)}
+.fc:hover .fc-img img{transform:scale(1.06);filter:saturate(1) brightness(.9)}
+.fc-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--ink3) 0%,transparent 50%)}
+.fc-av{position:absolute;top:12px;left:12px;z-index:2;font-family:var(--fm);font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border-radius:1px}
+.av-y{background:rgba(198,255,0,.15);color:var(--lime);border:1px solid rgba(198,255,0,.25)}
+.av-n{background:rgba(255,61,90,.1);color:var(--red);border:1px solid rgba(255,61,90,.2)}
+.fc-b{padding:22px 24px 28px}
+.fc-name{font-family:var(--fd);font-size:26px;letter-spacing:1px;color:var(--white);margin-bottom:6px}
+.fc-sp{font-family:var(--fm);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);display:flex;gap:12px;margin-bottom:20px}
+.fc-pr{display:flex;justify-content:space-between;align-items:center}
+.fc-p{font-family:var(--fd);font-size:30px;color:var(--lime);letter-spacing:1px}
+.fc-p small{font-family:var(--fm);font-size:10px;color:var(--muted);font-weight:400;margin-left:2px}
+.fb-btn{font-family:var(--fm);font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:8px 16px;border-radius:1px;cursor:pointer;transition:all .2s;border:none}
+.fb-a{background:var(--lime);color:var(--ink)}.fb-a:hover{background:#fff}
+.fb-b{background:transparent;color:var(--sub);border:1px solid var(--line)}.fb-b:hover{color:var(--white);border-color:rgba(255,255,255,.2)}
+/* INVEST */
+.invest-s{background:var(--ink)}
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start}
+.if-list{display:flex;flex-direction:column;gap:0;margin-top:48px}
+.ifl{display:grid;grid-template-columns:80px 1fr;gap:0;border-top:1px solid var(--line);padding:24px 0;transition:background .2s}
+.ifl:last-child{border-bottom:1px solid var(--line)}
+.ifl:hover{background:rgba(255,255,255,.01)}
+.ifl-n{font-family:var(--fd);font-size:42px;color:var(--ink4);letter-spacing:1px;padding-top:4px;transition:color .3s}
+.ifl:hover .ifl-n{color:rgba(198,255,0,.2)}
+.ifl-t{font-family:var(--fb);font-size:15px;font-weight:600;color:var(--head);margin-bottom:6px}
+.ifl-d{font-size:13.5px;color:var(--sub);line-height:1.7;font-weight:300}
+/* TABLE */
+table{width:100%;border-collapse:collapse}
+thead tr{border-bottom:1px solid var(--line)}
+th{padding:18px 24px;text-align:left;font-family:var(--fm);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--sub);font-weight:400}
+th.cu{color:var(--lime);border-bottom:2px solid var(--lime)}
+td{padding:16px 24px;font-size:13px;color:var(--sub);border-bottom:1px solid var(--line2);vertical-align:top;line-height:1.6}
+td.cf{color:var(--body);font-weight:500;font-size:13.5px}
+td.cu{color:var(--head);font-weight:500;background:rgba(198,255,0,.02)}
+tr:hover td{background:rgba(255,255,255,.01)}
+.iy{color:var(--lime);margin-right:6px}
+.in{color:var(--red);margin-right:6px}
+/* STEPS */
+.steps-s{background:var(--ink);position:relative;overflow:hidden}
+.steps-s::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(198,255,0,.025) 0%,transparent 65%)}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);margin-top:64px;position:relative;z-index:1}
+.sc{padding:40px 32px;border-right:1px solid var(--line);position:relative;overflow:hidden;transition:background .3s}
+.sc:last-child{border-right:none}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+.sc:hover::before{transform:scaleX(1)}
+.sc:hover{background:rgba(198,255,0,.02)}
+.sc-no{font-family:var(--fd);font-size:80px;color:rgba(198,255,0,.06);line-height:1;margin-bottom:-12px;letter-spacing:2px}
+.sc-ico{width:44px;height:44px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:20px;border-radius:2px;background:var(--ink3)}
+.sc-t{font-family:var(--fb);font-size:16px;font-weight:600;color:var(--head);margin-bottom:12px}
+.sc-d{font-size:13px;color:var(--sub);line-height:1.75;font-weight:300}
+.sc-fee{display:inline-block;margin-top:16px;font-family:var(--fm);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--lime);border:1px solid rgba(198,255,0,.2);padding:4px 10px;border-radius:1px}
+/* MECHANIX */
+.mech-s{background:var(--ink3)}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;margin-top:64px}
+.mc-list{display:flex;flex-direction:column;gap:0}
+.mi{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line2)}
+.mi:first-child{border-top:1px solid var(--line)}
+.mi-i{font-family:var(--fm);font-size:10px;color:var(--muted)}
+.mi-l{font-size:13.5px;color:var(--body)}
+.mi-l strong{color:var(--head);display:block;font-weight:500;font-size:13px}
+.mi-l span{font-size:11.5px;color:var(--muted)}
+.mb{font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:1px;flex-shrink:0}
+.bp{background:rgba(198,255,0,.1);color:var(--lime);border:1px solid rgba(198,255,0,.2)}
+.bf{background:rgba(255,61,90,.1);color:var(--red);border:1px solid rgba(255,61,90,.2)}
+.br2{background:rgba(255,176,32,.1);color:var(--amber);border:1px solid rgba(255,176,32,.2)}
+.cert{background:var(--ink4);border:1px solid var(--line);border-radius:2px;padding:32px;position:relative;overflow:hidden}
+.cert::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--lime),transparent)}
+.cert-logo{font-family:var(--fd);font-size:20px;letter-spacing:3px;color:var(--lime);margin-bottom:4px}
+.cert-sub{font-family:var(--fm);font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:24px}
+.cert-stamp{border:2px solid rgba(198,255,0,.2);border-radius:2px;padding:16px 20px;margin-bottom:20px;display:flex;flex-direction:column;gap:4px}
+.cert-st{font-family:var(--fd);font-size:16px;letter-spacing:3px;color:var(--lime)}
+.cert-sd{font-family:var(--fm);font-size:10px;color:var(--sub)}
+.cert-pts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cert-pt{font-family:var(--fm);font-size:10px;color:var(--sub);display:flex;align-items:center;gap:6px}
+.cert-pt::before{content:'✓';color:var(--lime);font-size:11px}
+.cert-acts{display:flex;gap:12px;margin-top:20px}
+.ca{flex:1;font-family:var(--fm);font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:10px;border-radius:1px;cursor:pointer;transition:all .2s;border:none;text-align:center}
+.ca-p{background:var(--lime);color:var(--ink)}.ca-s{background:transparent;color:var(--sub);border:1px solid var(--line)}
+.ca:hover{opacity:.8}
+/* DASHBOARD */
+.dash-s{background:var(--ink)}
+.dash-br{margin-top:64px;border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 60px 160px rgba(0,0,0,.8),0 0 0 1px rgba(198,255,0,.04)}
+.br-bar{background:var(--ink3);padding:14px 20px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line)}
+.br-dots{display:flex;gap:6px}.br-dot{width:11px;height:11px;border-radius:50%}
+.br-dot:nth-child(1){background:#ff5f57}.br-dot:nth-child(2){background:#febc2e}.br-dot:nth-child(3){background:#28c840}
+.br-url{flex:1;background:var(--ink4);border:1px solid var(--line);border-radius:3px;padding:6px 14px;font-family:var(--fm);font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px;max-width:400px;margin:0 auto}
+.br-lock{color:var(--lime)}
+.dash-body{display:grid;grid-template-columns:220px 1fr;min-height:560px}
+.dash-sd{background:var(--ink3);border-right:1px solid var(--line);padding:24px 0}
+.du{padding:20px 20px 24px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.davi{width:38px;height:38px;border-radius:2px;background:linear-gradient(135deg,var(--lime),#80e000);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:16px;letter-spacing:1px;color:var(--ink);margin-bottom:10px}
+.dun{font-size:13.5px;font-weight:600;color:var(--head);letter-spacing:-.2px}
+.duid{font-family:var(--fm);font-size:9px;letter-spacing:1px;color:var(--muted);margin-top:2px;text-transform:uppercase}
+.dn a{display:flex;align-items:center;gap:10px;padding:10px 20px;font-size:12.5px;color:var(--sub);text-decoration:none;border-left:2px solid transparent;transition:all .15s;font-weight:400}
+.dn a.on{color:var(--lime);border-left-color:var(--lime);background:rgba(198,255,0,.04)}
+.dn a:hover:not(.on){color:var(--head);background:rgba(255,255,255,.02)}
+.dn-ico{font-size:13px;width:16px;text-align:center}
+.dm{padding:28px;background:var(--ink2)}
+.dtop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px}
+.dg{font-family:var(--fd);font-size:28px;letter-spacing:1px;color:var(--white)}
+.dts{font-family:var(--fm);font-size:9px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-top:3px}
+.dotp{background:rgba(198,255,0,.08);border:1px solid rgba(198,255,0,.2);border-radius:20px;padding:6px 14px;font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--lime);display:flex;align-items:center;gap:6px}
+.krow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.kpi{background:var(--ink3);border:1px solid var(--line);border-radius:2px;padding:18px;transition:border-color .2s}
+.kpi:hover{border-color:rgba(198,255,0,.15)}
+.kl{font-family:var(--fm);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.kv{font-family:var(--fd);font-size:26px;letter-spacing:1px;color:var(--lime)}
+.kc{font-family:var(--fm);font-size:9.5px;color:var(--sub);margin-top:4px}
+.kc.up{color:var(--lime)}
+.lhd{font-family:var(--fm);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--sub);margin-bottom:10px}
+.lt{width:100%;border-collapse:collapse}
+.lt th{padding:9px 12px;font-family:var(--fm);font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);text-align:left;border-bottom:1px solid var(--line);background:var(--ink3)}
+.lt td{padding:10px 12px;font-size:11.5px;border-bottom:1px solid var(--line2)}
+.lt tr:hover td{background:rgba(255,255,255,.01)}
+.td-t{color:var(--body)}.td-g{color:var(--sub);font-family:var(--fm)}.td-n{color:var(--lime);font-family:var(--fm);font-weight:500}.td-d{color:var(--red);font-family:var(--fm);font-size:11px}
+.sp{font-family:var(--fm);font-size:8.5px;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:1px}
+.sp-p{background:rgba(198,255,0,.1);color:var(--lime)}.sp-n{background:rgba(255,176,32,.1);color:var(--amber)}
+/* CTA */
+.cta-s{background:var(--ink2);border-top:1px solid var(--line);text-align:center;padding:120px 80px;position:relative;overflow:hidden}
+.cta-s::before{content:'';position:absolute;top:-300px;left:50%;transform:translateX(-50%);width:1000px;height:1000px;border-radius:50%;background:radial-gradient(circle,rgba(198,255,0,.04) 0%,transparent 65%);pointer-events:none}
+.cw{position:relative;z-index:1;max-width:700px;margin:0 auto}
+.ch{font-family:var(--fd);font-size:clamp(56px,8vw,110px);color:var(--white);line-height:.9;letter-spacing:2px;margin-bottom:20px}
+.ch em{font-style:normal;color:var(--lime)}
+.ch i{font-family:var(--fs);font-style:italic;color:var(--sub)}
+.cs{font-size:15px;color:var(--sub);line-height:1.8;margin-bottom:48px;font-weight:300}
+.cbtns{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.ccon{margin-top:36px;font-family:var(--fm);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+/* FOOTER */
+footer{background:var(--ink);border-top:1px solid var(--line);padding:64px 80px 40px}
+.fg2{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px}
+.fbn{font-family:var(--fd);font-size:24px;letter-spacing:3px;color:var(--white);margin-bottom:12px}
+.ft{font-size:13px;color:var(--muted);line-height:1.8;max-width:240px;margin-bottom:20px;font-weight:300}
+.fad{font-family:var(--fm);font-size:10px;letter-spacing:.5px;color:var(--muted);line-height:1.9}
+.fad a{color:var(--lime);text-decoration:none}
+.fch{font-family:var(--fm);font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--sub);margin-bottom:20px}
+.fl{list-style:none;display:flex;flex-direction:column;gap:12px}
+.fl a{font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s}
+.fl a:hover{color:var(--lime)}
+.fb{border-top:1px solid var(--line);padding-top:28px;display:flex;justify-content:space-between;align-items:center}
+.fcp{font-family:var(--fm);font-size:10px;letter-spacing:.5px;color:var(--muted)}
+.flg{display:flex;gap:24px}
+.flg a{font-family:var(--fm);font-size:10px;color:var(--muted);text-decoration:none;transition:color .2s}
+.flg a:hover{color:var(--sub)}
+/* MODAL */
+.modal{display:none;position:fixed;inset:0;z-index:10000;background:rgba(5,5,10,.92);backdrop-filter:blur(12px);align-items:center;justify-content:center}
+.modal.show{display:flex}
+.mbox{background:var(--ink3);border:1px solid var(--line);border-radius:4px;padding:48px;width:100%;max-width:420px;position:relative;animation:mIn .3s ease}
+@keyframes mIn{from{opacity:0;transform:scale(.96) translateY(10px)}to{opacity:1;transform:none}}
+.mbox::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:100px;height:1px;background:linear-gradient(90deg,transparent,var(--lime),transparent)}
+.mcl{position:absolute;top:16px;right:16px;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1;transition:color .2s}
+.mcl:hover{color:var(--white)}
+.mtag{font-family:var(--fm);font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--lime);margin-bottom:14px}
+.mh{font-family:var(--fd);font-size:34px;letter-spacing:1px;color:var(--white);margin-bottom:10px}
+.ms2{font-size:13px;color:var(--sub);line-height:1.7;margin-bottom:32px;font-weight:300}
+.ilbl{font-family:var(--fm);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.irow{display:flex;gap:8px;margin-bottom:20px}
+.ipfx{background:var(--ink4);border:1px solid var(--line);border-radius:2px;padding:12px 14px;font-family:var(--fm);font-size:13px;color:var(--sub);flex-shrink:0}
+.ifld{flex:1;background:var(--ink4);border:1px solid var(--line);border-radius:2px;padding:12px 16px;color:var(--white);font-size:14px;outline:none;font-family:var(--fm);transition:border-color .2s}
+.ifld:focus{border-color:rgba(198,255,0,.4)}
+.bfull{width:100%;background:var(--lime);color:var(--ink);border:none;border-radius:2px;padding:14px;font-family:var(--fm);font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;font-weight:500}
+.bfull:hover{background:#fff;box-shadow:0 8px 32px rgba(198,255,0,.3)}
+.otp-bs{display:flex;gap:8px;margin-bottom:20px}
+.otp-b{flex:1;background:var(--ink4);border:1px solid var(--line);border-radius:2px;padding:14px 0;color:var(--white);font-size:22px;font-family:var(--fm);text-align:center;outline:none;transition:border-color .2s}
+.otp-b:focus{border-color:rgba(198,255,0,.4)}
+.otpm{text-align:center;font-family:var(--fm);font-size:10px;color:var(--muted);margin-top:14px;letter-spacing:1px}
+/* MOBILE NAV */
+.mob-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:900;background:rgba(12,12,20,.97);backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:10px 0 16px;justify-content:space-around}
+.mi2{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:0 12px;color:var(--muted);transition:color .2s}
+.mi2.on{color:var(--lime)}
+.mico{font-size:18px}
+.mlbl{font-family:var(--fm);font-size:8px;letter-spacing:1.5px;text-transform:uppercase}
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .hero{grid-template-columns:1fr}
+  .hp-r{border-left:none;border-top:1px solid var(--line)}
+  .ig{grid-template-columns:1fr;gap:60px}
+  .mg{grid-template-columns:1fr}
+  .fg2{grid-template-columns:1fr 1fr;gap:40px}
+  .krow{grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+  nav{padding:0 24px}
+  .nav-mid{display:none}
+  .s,.s-sm{padding:80px 24px}
+  .fg{grid-template-columns:1fr 1fr}
+  .sg{grid-template-columns:1fr 1fr}
+  .sg .sc:nth-child(2){border-right:none}
+  .dash-body{grid-template-columns:1fr}
+  .dash-sd{display:none}
+  .mob-nav{display:flex}
+  footer{padding:60px 24px 100px}
+  .fg2{grid-template-columns:1fr}
+  .fleet-hd{flex-direction:column;align-items:flex-start;gap:20px}
+}
+@media(max-width:600px){
+  .fg{grid-template-columns:1fr}
+  .sg{grid-template-columns:1fr}
+  .sg .sc{border-right:none;border-bottom:1px solid var(--line)}
+  .sg .sc:last-child{border-bottom:none}
+  .hp{padding:60px 24px}
+  .krow{grid-template-columns:1fr}
+  .cta-s{padding:80px 24px}
+  .mini-stats{flex-direction:column}
+  .ms{border-right:none;border-bottom:1px solid var(--line);text-align:left;padding:14px 0}
+}
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="curt"></div>
+<div id="prog" style="width:0"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">8-LINES<sup>GROUP</sup></a>
+  <ul class="nav-mid">
+    <li><a href="#fleet">Fleet</a></li>
+    <li><a href="#invest">Investors</a></li>
+    <li><a href="#mechanix">Mechanix Pro</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-r">
+    <button class="bn-g" onclick="openModal()">Investor Login</button>
+    <button class="bn-p" onclick="document.getElementById('fleet').scrollIntoView({behavior:'smooth'})">Book a Drive →</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-art"></div>
+  <!-- LEFT -->
+  <div class="hp hp-l">
+    <span class="vlbl">B2C · Mobility Protocol</span>
+    <div class="h-eye"><span class="h-eye-line"></span><span class="h-eye-txt">Premium Corporate Rental</span></div>
+    <h1 class="h1">DRIVE<br><em>8-LINES.</em></h1>
+    <p class="h1-serif">Skip the middlemen.<br>Ride the fleet.</p>
+    <p class="h-body">We are not a peer-to-peer gamble. 8-Lines owns, maintains, and delivers every vehicle through our private Mangammanapalya Hub — Mechanix Pro certified before every dispatch, every time.</p>
+    <div class="h-cta">
+      <a href="#fleet" class="btn btn-lime">Browse Fleet <span class="btn-arr">→</span></a>
+      <a href="#mechanix" class="btn btn-ol">Our Standards</a>
+    </div>
+    <div class="mini-stats">
+      <div class="ms"><div class="ms-n" data-count="638">0</div><div class="ms-l">Corporate Trips</div></div>
+      <div class="ms"><div class="ms-n">4.7★</div><div class="ms-l">Guest Rating</div></div>
+      <div class="ms"><div class="ms-n" data-count="11">0</div><div class="ms-l">Active Assets</div></div>
+    </div>
+  </div>
+  <!-- RIGHT -->
+  <div class="hp hp-r">
+    <span class="vlbl">B2B · Asset Intelligence</span>
+    <div class="h-eye"><span class="h-eye-line"></span><span class="h-eye-txt">Deploy Your Asset</span></div>
+    <h1 class="h1" style="color:var(--head)">YOUR<br><em>ASSET.</em></h1>
+    <p class="h1-serif">Our engine.<br>Your income.</p>
+    <p class="h-body">Managing a car on Zoomcar is a full-time job. Between disputes, algorithm changes, and breakdowns, your "passive income" becomes an active nightmare. 8-Lines is your corporate shield — 70% net yield, zero overhead.</p>
+    <div class="roi-card">
+      <div class="rc-hd">
+        <span class="rc-t">Asset ROI Predictor</span>
+        <span class="rc-live"><span class="blink"></span> Live Calc</span>
+      </div>
+      <div class="rc-b">
+        <div class="rc-av" id="aVal">₹15,00,000</div>
+        <div class="rc-al">Asset Market Value</div>
+        <input type="range" class="roi-sl" id="roiSl" min="500000" max="3500000" value="1500000" step="100000">
+        <div class="sl-rng"><span>₹5L</span><span>₹35L</span></div>
+        <div class="roi-rows">
+          <div class="rr"><span class="rr-k">Est. Monthly Gross</span><span class="rr-v pos" id="rG">₹50,000</span></div>
+          <div class="rr"><span class="rr-k">Platform Fee (30%)</span><span class="rr-v neg" id="rF">−₹15,000</span></div>
+          <div class="rr"><span class="rr-k">Mechanix Pro Avg.</span><span class="rr-v neg" id="rM">−₹2,000</span></div>
+        </div>
+        <div class="roi-net">
+          <span class="rn-k">Your 70% Net Yield</span>
+          <span class="rn-v" id="rN">₹33,000</span>
+        </div>
+      </div>
+    </div>
+    <a href="#steps" class="btn btn-lime" style="width:100%;justify-content:center">Start 4-Step Onboarding <span class="btn-arr">→</span></a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq-wrap">
+  <div class="mq-tr">
+    <div class="mq-i"><span>638+</span> Completed Trips <span class="mq-sep">·</span></div>
+    <div class="mq-i"><span>70%</span> Net Investor Yield <span class="mq-sep">·</span></div>
+    <div class="mq-i"><span>11+</span> Active Fleet Assets <span class="mq-sep">·</span></div>
+    <div class="mq-i"><span>4.7★</span> Professional Rating <span class="mq-sep">·</span></div>
+    <div class="mq-i"><span>9-Mo</span> Locked Master Agreements <span class="mq-sep">·</span></div>
+    <div class="mq-i"><span>100%</span> Hub-Verified Maintenance <span class="mq-sep">·</span></div>
+    <div class="mq-i"><span>₹5K</span> One-Time Setup Fee <span class="mq-sep">·</span></div>
+    <div class="mq-i"><span>638+</span> Completed Trips <span class="mq-sep">·</span></div>
+    <div class="mq-i"><span>70%</span> Net Investor Yield <span class="mq-sep">·</span></div>
+    <div class="mq-i"><span>11+</span> Active Fleet Assets <span class="mq-sep">·</span></div>
+    <div class="mq-i"><span>4.7★</span> Professional Rating <span class="mq-sep">·</span></div>
+    <div class="mq-i"><span>9-Mo</span> Locked Master Agreements <span class="mq-sep">·</span></div>
+    <div class="mq-i"><span>100%</span> Hub-Verified Maintenance <span class="mq-sep">·</span></div>
+    <div class="mq-i"><span>₹5K</span> One-Time Setup Fee <span class="mq-sep">·</span></div>
+  </div>
+</div>
+
+<!-- FLEET -->
+<section class="s fleet-s reveal" id="fleet">
+  <div class="fleet-hd">
+    <div>
+      <div class="stag"><span class="stag-l"></span>The Fleet</div>
+      <h2 class="sh2">SUPERIOR FLEET.<br><i>Zero compromise.</i></h2>
+      <p class="slead" style="margin-top:16px">Every vehicle 11-point Mechanix Pro certified. GPS tracked. Doorstep delivered across Bengaluru.</p>
+    </div>
+    <a href="#contact" class="btn btn-ol">View All Vehicles →</a>
+  </div>
+  <div class="fg">
+    <div class="fc">
+      <div class="fc-img">
+        <span class="fc-av av-y">Available</span>
+        <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=500&auto=format&q=75" alt="Thar Roxx" loading="lazy">
+      </div>
+      <div class="fc-b">
+        <div class="fc-name">THAR ROXX</div>
+        <div class="fc-sp"><span>Mahindra</span><span>4WD</span><span>6-Seat</span><span>Diesel</span></div>
+        <div class="fc-pr"><div class="fc-p">₹3,200<small>/day</small></div><button class="fb-btn fb-a">Reserve</button></div>
+      </div>
+    </div>
+    <div class="fc">
+      <div class="fc-img">
+        <span class="fc-av av-n">On Trip</span>
+        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=500&auto=format&q=75" alt="XUV 300" loading="lazy">
+      </div>
+      <div class="fc-b">
+        <div class="fc-name">XUV 300</div>
+        <div class="fc-sp"><span>Mahindra</span><span>AWD</span><span>5-Seat</span><span>Petrol</span></div>
+        <div class="fc-pr"><div class="fc-p">₹2,600<small>/day</small></div><button class="fb-btn fb-b">Notify Me</button></div>
+      </div>
+    </div>
+    <div class="fc">
+      <div class="fc-img">
+        <span class="fc-av av-y">Available</span>
+        <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=500&auto=format&q=75" alt="Kia Carens" loading="lazy">
+      </div>
+      <div class="fc-b">
+        <div class="fc-name">CARENS</div>
+        <div class="fc-sp"><span>Kia</span><span>FWD</span><span>7-Seat</span><span>Diesel</span></div>
+        <div class="fc-pr"><div class="fc-p">₹2,800<small>/day</small></div><button class="fb-btn fb-a">Reserve</button></div>
+      </div>
+    </div>
+    <div class="fc">
+      <div class="fc-img">
+        <span class="fc-av av-y">Available</span>
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=500&auto=format&q=75" alt="Nissan Magnite" loading="lazy">
+      </div>
+      <div class="fc-b">
+        <div class="fc-name">MAGNITE</div>
+        <div class="fc-sp"><span>Nissan</span><span>FWD</span><span>5-Seat</span><span>Turbo</span></div>
+        <div class="fc-pr"><div class="fc-p">₹2,200<small>/day</small></div><button class="fb-btn fb-a">Reserve</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVEST -->
+<section class="s invest-s reveal" id="invest">
+  <div class="ig">
+    <div>
+      <div class="stag"><span class="stag-l"></span>Investor Programme</div>
+      <h2 class="sh2">THE MASTER<br>ARBITRAGE.<br><i>We work.</i></h2>
+      <p class="slead" style="margin-top:20px">Managing a commercial vehicle on public apps is a full-time job. 8-Lines acts as your protective corporate shield. You collect the yield — we do everything else.</p>
+      <div class="if-list">
+        <div class="ifl"><div class="ifl-n">01</div><div><div class="ifl-t">70% Pure Passive Yield</div><div class="ifl-d">No hidden reversals, no penalty deductions. Your 70% is contractually locked in the Master Agreement — paid every 30 days directly to your bank account.</div></div></div>
+        <div class="ifl"><div class="ifl-n">02</div><div><div class="ifl-t">Zero Maintenance Overhead</div><div class="ifl-d">Mechanix Pro handles all servicing at wholesale cost. Every receipt digitally uploaded, auto-deducted from your ledger, and available in your document vault.</div></div></div>
+        <div class="ifl"><div class="ifl-n">03</div><div><div class="ifl-t">Bulletproof Guest Liability</div><div class="ifl-d">We execute physical lease agreements with every guest. No clutch burnouts on your account. No wear-and-tear grey areas. We own the liability entirely.</div></div></div>
+        <div class="ifl"><div class="ifl-n">04</div><div><div class="ifl-t">Zerodha-grade Dashboard</div><div class="ifl-d">Full trip-by-trip accounting. Live GPS tracking. One-click CA export. Emergency pause calendar. Complete financial intelligence on your phone, any time.</div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="stag" style="margin-bottom:16px"><span class="stag-l"></span>Us vs. Them</div>
+      <table>
+        <thead><tr>
+          <th>Feature</th>
+          <th>Zoomcar / Others</th>
+          <th class="cu">8-Lines Group ✦</th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="cf">Revenue Split</td><td><span class="in">✗</span>60% + hidden reversals</td><td class="cu"><span class="iy">✓</span>70% Net, contractually guaranteed</td></tr>
+          <tr><td class="cf">GPS Tracking</td><td><span class="in">✗</span>Host pays ₹499/month</td><td class="cu"><span class="iy">✓</span>₹0 — fully covered by 8-Lines</td></tr>
+          <tr><td class="cf">Maintenance</td><td><span class="in">✗</span>Host's full responsibility</td><td class="cu"><span class="iy">✓</span>Managed by Mechanix Pro</td></tr>
+          <tr><td class="cf">Legal Cover</td><td><span class="in">✗</span>Weak platform ToS only</td><td class="cu"><span class="iy">✓</span>IP-stamped 9-Month Agreement</td></tr>
+          <tr><td class="cf">Transparency</td><td><span class="in">✗</span>Black-box algorithm</td><td class="cu"><span class="iy">✓</span>Trip-level ledger + CA export</td></tr>
+          <tr><td class="cf">Guest Liability</td><td><span class="in">✗</span>Hosts absorb damages</td><td class="cu"><span class="iy">✓</span>Physical lease per every booking</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="s steps-s reveal" id="steps">
+  <div style="text-align:center">
+    <div class="stag" style="justify-content:center"><span class="stag-l"></span>The Onboarding Protocol<span class="stag-l"></span></div>
+    <h2 class="sh2" style="margin-bottom:12px">4 STEPS TO<br><em>PASSIVE YIELD.</em></h2>
+    <p class="slead" style="margin:0 auto;text-align:center">From first click to first payout. Engineered for zero friction and complete legal protection.</p>
+  </div>
+  <div class="sg">
+    <div class="sc">
+      <div class="sc-no">01</div>
+      <div class="sc-ico">🚗</div>
+      <div class="sc-t">Submit Asset Details</div>
+      <div class="sc-d">Provide RC book, insurance docs, and vehicle photos. Our system digitally indexes your asset into the 8-Lines fleet management infrastructure.</div>
+    </div>
+    <div class="sc">
+      <div class="sc-no">02</div>
+      <div class="sc-ico">📋</div>
+      <div class="sc-t">Sign the Master Agreement</div>
+      <div class="sc-d">E-sign the 9-Month Master Asset Agreement. Your IP address, date, and timestamp are cryptographically logged. A sealed PDF is auto-emailed instantly.</div>
+    </div>
+    <div class="sc">
+      <div class="sc-no">03</div>
+      <div class="sc-ico">💳</div>
+      <div class="sc-t">Pay Onboarding Fee</div>
+      <div class="sc-d">One-time non-refundable ₹5,000 setup fee via Razorpay (UPI / Net Banking / Card). Covers GPS telematics install and your first Mechanix Pro audit.</div>
+      <span class="sc-fee">₹5,000 · One-Time · Non-Refundable</span>
+    </div>
+    <div class="sc">
+      <div class="sc-no">04</div>
+      <div class="sc-ico">📈</div>
+      <div class="sc-t">Go Live. Start Earning.</div>
+      <div class="sc-d">Your asset goes live on the 8-Lines corporate network. Track performance, trips, and monthly yield in real-time from your PWA investor dashboard.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MECHANIX PRO -->
+<section class="s mech-s reveal" id="mechanix">
+  <div class="stag"><span class="stag-l"></span>Mechanix Pro™</div>
+  <h2 class="sh2">THE 11-POINT<br>DIGITAL AUDIT.<br><i>Zero exceptions.</i></h2>
+  <p class="slead" style="margin-top:20px">Every vehicle, every trip. Pass/Fail logged with photographic evidence. When Zoomcar disputes arise, we produce the timestamped Health Certificate and the case is closed.</p>
+  <div class="mg">
+    <div class="mc-list">
+      <div class="mi"><span class="mi-i">01</span><div class="mi-l"><strong>Legal &amp; Compliance</strong><span>RC, Insurance, Fitness Certificate, First Aid</span></div><span class="mb bp">PASS</span></div>
+      <div class="mi"><span class="mi-i">02</span><div class="mi-l"><strong>Braking System</strong><span>Parking brake + Service pads ≥ 3mm</span></div><span class="mb bp">PASS</span></div>
+      <div class="mi"><span class="mi-i">03</span><div class="mi-l"><strong>Engine &amp; Powertrain</strong><span>All fluids, no warning lights, exhaust clear</span></div><span class="mb bp">PASS</span></div>
+      <div class="mi"><span class="mi-i">04</span><div class="mi-l"><strong>Steering &amp; Suspension</strong><span>⚠ Photo evidence required — cannot proceed</span></div><span class="mb bf">FAIL</span></div>
+      <div class="mi"><span class="mi-i">05</span><div class="mi-l"><strong>Tires &amp; Mirrors</strong><span>Tread ≥ 4/32″, age ≤ 6 years, no sidewall damage</span></div><span class="mb bp">PASS</span></div>
+      <div class="mi"><span class="mi-i">06</span><div class="mi-l"><strong>Safety Restraints &amp; Body</strong><span>Seatbelts, airbag system, structural integrity</span></div><span class="mb bp">PASS</span></div>
+      <div class="mi"><span class="mi-i">07</span><div class="mi-l"><strong>Glazing &amp; Visibility</strong><span>Windshield, wipers, all lighting systems</span></div><span class="mb br2">REPAIR</span></div>
+    </div>
+    <div>
+      <div class="cert">
+        <div class="cert-logo">MECHANIX PRO</div>
+        <div class="cert-sub">Digital Health Certificate · 8-Lines Group</div>
+        <div class="cert-stamp">
+          <div class="cert-st">ALL SYSTEMS PASS</div>
+          <div class="cert-sd">Issued: 09 Mar 2026 · 14:32:07 IST · Hub: Mangammanapalya</div>
+          <div class="cert-sd" style="margin-top:2px">Vehicle: Thar Roxx · KA04ND5967 · Investor: INV-0047</div>
+        </div>
+        <div class="cert-pts">
+          <div class="cert-pt">Legal &amp; Compliance</div>
+          <div class="cert-pt">Braking System</div>
+          <div class="cert-pt">Engine &amp; Powertrain</div>
+          <div class="cert-pt">Steering &amp; Suspension</div>
+          <div class="cert-pt">Tires &amp; Mirrors</div>
+          <div class="cert-pt">Safety Restraints</div>
+          <div class="cert-pt">Glazing &amp; Visibility</div>
+          <div class="cert-pt">Exhaust System</div>
+        </div>
+        <div class="cert-acts">
+          <button class="ca ca-p">Download PDF</button>
+          <button class="ca ca-s">Email to Owner</button>
+        </div>
+      </div>
+      <div style="margin-top:20px;padding:20px;border:1px solid var(--line);border-radius:2px;background:var(--ink4)">
+        <div style="font-family:var(--fm);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--sub);margin-bottom:10px">Mechanix Pro → CFO Ledger Auto-Sync</div>
+        <div style="font-size:13px;color:var(--body);line-height:1.7;font-weight:300">Repair costs are auto-deducted from that investor's 70% payout. The invoice PDF is placed in their digital vault — full transparency, zero surprises.</div>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+          <span style="background:rgba(198,255,0,.08);border:1px solid rgba(198,255,0,.15);color:var(--lime);font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:1px">CFO Auto-Sync</span>
+          <span style="background:rgba(198,255,0,.08);border:1px solid rgba(198,255,0,.15);color:var(--lime);font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:1px">Ledger Updated</span>
+          <span style="background:rgba(198,255,0,.08);border:1px solid rgba(198,255,0,.15);color:var(--lime);font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:1px">Receipt in Vault</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="s dash-s reveal" id="dashboard">
+  <div class="stag"><span class="stag-l"></span>Investor PWA Dashboard</div>
+  <h2 class="sh2">ZERODHA-GRADE<br><em>INTELLIGENCE.</em></h2>
+  <p class="slead" style="margin-top:16px">OTP-locked. Mobile-first. Trip-level accounting, live GPS, and one-click CA export — all in a progressive web app you add to your home screen.</p>
+  <div class="dash-br">
+    <div class="br-bar">
+      <div class="br-dots"><div class="br-dot"></div><div class="br-dot"></div><div class="br-dot"></div></div>
+      <div class="br-url"><span class="br-lock">🔒</span>app.8linesgroup.com/dashboard</div>
+    </div>
+    <div class="dash-body">
+      <div class="dash-sd">
+        <div class="du">
+          <div class="davi">RA</div>
+          <div class="dun">Ravi Anand</div>
+          <div class="duid">INV-2024-0047</div>
+        </div>
+        <nav class="dn">
+          <a href="#" class="on"><span class="dn-ico">◉</span>Overview</a>
+          <a href="#"><span class="dn-ico">📊</span>Ledger</a>
+          <a href="#"><span class="dn-ico">🚗</span>My Assets</a>
+          <a href="#"><span class="dn-ico">📅</span>Pause Calendar</a>
+          <a href="#"><span class="dn-ico">📄</span>Tax Export</a>
+          <a href="#"><span class="dn-ico">💬</span>Support IRM</a>
+          <a href="#"><span class="dn-ico">🔐</span>Vault</a>
+        </nav>
+      </div>
+      <div class="dm">
+        <div class="dtop">
+          <div>
+            <div class="dg">Good evening, Ravi</div>
+            <div class="dts">// MON 09 MAR 2026 · 20:42 IST · Bengaluru</div>
+          </div>
+          <div class="dotp"><span class="blink"></span>OTP Verified</div>
+        </div>
+        <div class="krow">
+          <div class="kpi"><div class="kl">Next Payout</div><div class="kv">₹33,400</div><div class="kc up">▲ Due Mar 31, 2026</div></div>
+          <div class="kpi"><div class="kl">Locked Revenue</div><div class="kv">₹18,200</div><div class="kc">6 upcoming bookings</div></div>
+          <div class="kpi"><div class="kl">YTD Yield</div><div class="kv">₹1.84L</div><div class="kc up">▲ +12.4% vs last year</div></div>
+        </div>
+        <div class="lhd">Trip Ledger — March 2026</div>
+        <table class="lt">
+          <thead><tr><th>Trip</th><th>Gross Rent</th><th>Platform (30%)</th><th>Net Yield (70%)</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="td-t">Thar Roxx · Mar 07 · 3 days</td><td class="td-g">₹9,600</td><td class="td-d">−₹2,880</td><td class="td-n">₹6,720</td><td><span class="sp sp-p">Paid</span></td></tr>
+            <tr><td class="td-t">XUV 300 · Mar 05 · 2 days</td><td class="td-g">₹5,200</td><td class="td-d">−₹1,560</td><td class="td-n">₹3,640</td><td><span class="sp sp-p">Paid</span></td></tr>
+            <tr><td class="td-t">Thar Roxx · Mar 12 · 1 day</td><td class="td-g">₹3,200</td><td class="td-d">−₹960</td><td class="td-n">₹2,240</td><td><span class="sp sp-n">Pending</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-s reveal" id="contact">
+  <div class="cw">
+    <div class="stag" style="justify-content:center"><span class="stag-l"></span>Battle-Tested Operations<span class="stag-l"></span></div>
+    <h2 class="ch">DEPLOY<br>YOUR<br><em>ASSET.</em></h2>
+    <p class="cs">11 active investors. 638+ completed trips. Bengaluru's most sophisticated corporate fleet network is ready for your vehicle.</p>
+    <div class="cbtns">
+      <a href="#steps" class="btn btn-lime">Start Onboarding Protocol <span class="btn-arr">→</span></a>
+      <a href="tel:+91XXXXXXXXXX" class="btn btn-ol">📞 Executive Callback</a>
+    </div>
+    <div class="ccon">Speak directly with Shaik Afnan Sabil · Head of Sales &amp; Onboarding</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="about">
+  <div class="fg2">
+    <div>
+      <div class="fbn">8-LINES GROUP</div>
+      <p class="ft">Bengaluru's premier asset-light corporate fleet. Where precision mobility meets financial intelligence.</p>
+      <div class="fad">
+        Mangammanapalya Hub · Bengaluru, KA 560068<br>
+        <a href="mailto:ops@8linesgroup.com">ops@8linesgroup.com</a><br>
+        <a href="tel:+91XXXXXXXXXX">+91 XX XXXX XXXX</a>
+      </div>
+    </div>
+    <div>
+      <div class="fch">Platform</div>
+      <ul class="fl">
+        <li><a href="#fleet">Book a Drive</a></li>
+        <li><a href="#invest">Deploy Your Asset</a></li>
+        <li><a href="#dashboard">Investor Dashboard</a></li>
+        <li><a href="#mechanix">Mechanix Pro</a></li>
+        <li><a href="#steps">Onboarding Protocol</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fch">Company</div>
+      <ul class="fl">
+        <li><a href="#">About 8-Lines</a></li>
+        <li><a href="#">Executive Team</a></li>
+        <li><a href="#">Hub Operations</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fch">Legal</div>
+      <ul class="fl">
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Master Agreement</a></li>
+        <li><a href="#">Refund Policy</a></li>
+        <li><a href="#">Grievance Redressal</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fb">
+    <div class="fcp">© 2026 8-Lines Group Pvt. Ltd. · All rights reserved · Bengaluru, India</div>
+    <div class="flg"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
+  </div>
+</footer>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav">
+  <div class="mi2 on"><span class="mico">⌂</span><span class="mlbl">Home</span></div>
+  <div class="mi2"><span class="mico">🚗</span><span class="mlbl">Fleet</span></div>
+  <div class="mi2"><span class="mico">📈</span><span class="mlbl">Invest</span></div>
+  <div class="mi2"><span class="mico">◉</span><span class="mlbl">Dashboard</span></div>
+  <div class="mi2"><span class="mico">☰</span><span class="mlbl">More</span></div>
+</div>
+
+<!-- OTP MODAL -->
+<div class="modal" id="modal">
+  <div class="mbox">
+    <button class="mcl" onclick="closeModal()">×</button>
+    <div class="mtag">Investor Portal · Secure Access</div>
+    <h3 class="mh">OTP LOGIN</h3>
+    <p class="ms2">No passwords. No risks. A one-time code is dispatched to your registered mobile via SMS.</p>
+    <div id="s1">
+      <div class="ilbl">Mobile Number</div>
+      <div class="irow">
+        <div class="ipfx">+91</div>
+        <input class="ifld" type="tel" placeholder="98XXXXXXXX" maxlength="10">
+      </div>
+      <button class="bfull" onclick="goS2()">Send OTP →</button>
+    </div>
+    <div id="s2" style="display:none">
+      <div class="ilbl">Enter 6-Digit OTP</div>
+      <div class="otp-bs">
+        <input class="otp-b" type="text" maxlength="1" oninput="nxt(this)">
+        <input class="otp-b" type="text" maxlength="1" oninput="nxt(this)">
+        <input class="otp-b" type="text" maxlength="1" oninput="nxt(this)">
+        <input class="otp-b" type="text" maxlength="1" oninput="nxt(this)">
+        <input class="otp-b" type="text" maxlength="1" oninput="nxt(this)">
+        <input class="otp-b" type="text" maxlength="1" oninput="nxt(this)">
+      </div>
+      <button class="bfull" onclick="closeModal()">Verify &amp; Enter Dashboard →</button>
+      <div class="otpm" id="otpm">Resend OTP in <span id="cd">30</span>s</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// cursor
+const cur=document.getElementById('cur'),curt=document.getElementById('curt');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function at(){tx+=(mx-tx)*.1;ty+=(my-ty)*.1;curt.style.left=tx+'px';curt.style.top=ty+'px';requestAnimationFrame(at)})();
+document.querySelectorAll('a,button,.fc,.ifl,.sc,.kpi').forEach(el=>{
+  el.addEventListener('mouseenter',()=>curt.classList.add('big'));
+  el.addEventListener('mouseleave',()=>curt.classList.remove('big'));
+});
+// progress
+window.addEventListener('scroll',()=>{document.getElementById('prog').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%'});
+// counter
+const co=new IntersectionObserver(en=>{
+  en.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,t=+el.dataset.count;let s=null;
+    const f=ts=>{if(!s)s=ts;const p=Math.min((ts-s)/1800,1),ease=1-Math.pow(1-p,3);el.textContent=Math.floor(ease*t)+'+';if(p<1)requestAnimationFrame(f)};
+    requestAnimationFrame(f);co.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+// ROI
+const sl=document.getElementById('roiSl');
+function fi(n){return '₹'+n.toLocaleString('en-IN')}
+function calc(){
+  const v=+sl.value,p=(v-500000)/(3500000-500000)*100;
+  sl.style.background=`linear-gradient(to right,#c6ff00 0%,#c6ff00 ${p}%,#1c1c2e ${p}%,#1c1c2e 100%)`;
+  const g=Math.round(v*.0333),fee=Math.round(g*.3),m=Math.round(g*.04),n=g-fee-m;
+  document.getElementById('aVal').textContent=fi(v);
+  document.getElementById('rG').textContent=fi(g);
+  document.getElementById('rF').textContent='−'+fi(fee);
+  document.getElementById('rM').textContent='−'+fi(m);
+  document.getElementById('rN').textContent=fi(n);
+}
+sl.addEventListener('input',calc);calc();
+// modal
+function openModal(){document.getElementById('modal').classList.add('show');document.body.style.overflow='hidden'}
+function closeModal(){document.getElementById('modal').classList.remove('show');document.body.style.overflow=''}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target===document.getElementById('modal'))closeModal()});
+function goS2(){
+  document.getElementById('s1').style.display='none';
+  document.getElementById('s2').style.display='block';
+  document.querySelectorAll('.otp-b')[0].focus();
+  let c=30,t=setInterval(()=>{c--;document.getElementById('cd').textContent=c;if(c<=0){clearInterval(t);document.getElementById('otpm').innerHTML='<a href="#" style="color:var(--lime)">Resend OTP</a>'}},1000);
+}
+function nxt(el){if(el.value.length===1&&el.nextElementSibling)el.nextElementSibling.focus()}
+// mobile nav
+document.querySelectorAll('.mi2').forEach(i=>{
+  i.addEventListener('click',()=>{document.querySelectorAll('.mi2').forEach(x=>x.classList.remove('on'));i.classList.add('on')});
+});
+// smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}});
+});
+// reveal
+const rv=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.07});
+document.querySelectorAll('.reveal').forEach(el=>rv.observe(el));
+</script>
+</body>
+</html>
